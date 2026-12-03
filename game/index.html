@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wordloom — Weave the Golden Thread</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header>
+    <div class="brand">
+      <div class="logo">WORDLOOM</div>
+      <div class="tagline">Weave the golden thread</div>
+    </div>
+    <div class="header-stats">
+      <div class="stat"><span class="stat-label">Score</span><span class="stat-value" id="score">0</span></div>
+      <div class="stat"><span class="stat-label">Best</span><span class="stat-value" id="best-score">0</span></div>
+      <div class="stat"><span class="stat-label">Panel</span><span class="stat-value" id="panel-label">Panel 1 of 3</span></div>
+    </div>
+  </header>
+
+  <div class="timer-row">
+    <div class="timer-bar"><div id="timer-fill"></div></div>
+    <div class="timer-text" id="timer-text">75s</div>
+  </div>
+
+  <main>
+    <aside class="left">
+      <section class="card thread-card">
+        <div class="card-title">Golden thread</div>
+        <div class="thread-letter" id="thread-letter">E</div>
+        <p class="card-note">Words holding this letter score <b>double</b>.</p>
+      </section>
+      <section class="card">
+        <div class="card-title">Pattern cards — weave 2 of 3</div>
+        <div id="patterns"></div>
+      </section>
+      <section class="card tapestry-card">
+        <div class="card-title">Tapestry</div>
+        <div id="tapestry"><span class="stripe"></span><span class="stripe"></span><span class="stripe"></span></div>
+        <p class="card-note">Three panels weave one tapestry.</p>
+      </section>
+    </aside>
+
+    <section class="board-col">
+      <div id="grid" aria-label="Letter board"></div>
+      <div class="word-row">
+        <div id="word-preview">—</div>
+        <div id="word-note">Drag across touching tiles to spell a word</div>
+      </div>
+      <div class="message" id="message">Drag across touching tiles to spell a word.</div>
+      <div class="toolbar">
+        <button class="btn primary" data-action="submit">Weave word</button>
+        <button class="btn" data-action="clear">Clear</button>
+        <button class="btn" data-action="hint">Hint (<span id="hints-left">3</span>)</button>
+        <button class="btn" data-action="shuffle">Shuffle (<span id="shuffles-left">2</span>)</button>
+        <button class="btn" data-action="pause">Pause</button>
+        <button class="btn" data-action="help">How to play</button>
+      </div>
+      <div id="popups"></div>
+    </section>
+
+    <aside class="right">
+      <section class="card">
+        <div class="card-title">Words woven — <span id="found-count">0 words</span></div>
+        <div id="found-list"></div>
+      </section>
+      <section class="card">
+        <div class="card-title">The twist</div>
+        <p class="card-note">Every panel hides one <b>golden letter</b>. Words holding it pay double,
+        and the pattern cards ask for real wordplay — long words, doubled letters,
+        rare letters, -ING endings — never just “find any word”.</p>
+        <p class="card-note">Streak: every 3rd good word in a row pays +25. <span id="streak"></span></p>
+      </section>
+    </aside>
+  </main>
+
+  <footer>Wordloom — an original word game. Keyboard: Enter weave · Backspace undo · Esc clear · H hint · S shuffle · P pause.</footer>
+</div>
+<div id="overlay" class="hidden"></div>
+<p id="status" class="sr-only" aria-live="polite"></p>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
